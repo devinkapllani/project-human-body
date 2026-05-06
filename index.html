@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Human Body Explorer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<h1>🧬 Human Body Explorer</h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="elements.html">Elements Table</a>
+</nav>
+</header>
+
+<div class="stage">
+
+<svg viewBox="0 0 200 500" class="bodySVG">
+
+<!-- BODY -->
+<circle cx="100" cy="40" r="25" class="outline"/>
+<rect x="70" y="70" width="60" height="120" rx="20" class="outline"/>
+<rect x="40" y="80" width="25" height="120" rx="15" class="outline"/>
+<rect x="135" y="80" width="25" height="120" rx="15" class="outline"/>
+<rect x="75" y="190" width="20" height="140" rx="10" class="outline"/>
+<rect x="105" y="190" width="20" height="140" rx="10" class="outline"/>
+
+<!-- CLICK AREAS -->
+<circle cx="100" cy="40" r="25" class="click" onclick="showInfo('brain')"/>
+<rect x="75" y="90" width="50" height="40" class="click" onclick="showInfo('lungs')"/>
+<rect x="90" y="120" width="20" height="20" class="click" onclick="showInfo('heart')"/>
+<rect x="40" y="80" width="25" height="120" class="click" onclick="showInfo('muscle')"/>
+<rect x="75" y="190" width="50" height="140" class="click" onclick="showInfo('bone')"/>
+
+</svg>
+
+</div>
+
+<div class="panel" id="panel">
+<h2 id="title"></h2>
+<div id="content"></div>
+<button onclick="closePanel()">Close</button>
+</div>
+
+<script>
+
+const data = {
+
+brain:{
+title:"🧠 Brain",
+text:`
+<b>Elements:</b> Oxygen, Carbon, Nitrogen, Hydrogen<br><br>
+<b>Functions:</b><br>
+• Controls thoughts and memory<br>
+• Sends signals to body<br><br>
+<b>Importance:</b><br>
+The brain uses ~20% of the body's oxygen.<br><br>
+<b>Deficiency Effects:</b><br>
+Low oxygen → confusion, brain damage<br><br>
+<b>Foods:</b><br>
+Fish, nuts, eggs, dark chocolate
+`
+},
+
+heart:{
+title:"❤️ Heart",
+text:`
+<b>Elements:</b> Iron, Potassium, Sodium<br><br>
+<b>Functions:</b><br>
+• Pumps blood<br>
+• Maintains circulation<br><br>
+<b>Importance:</b><br>
+Beats ~100,000 times/day<br><br>
+<b>Deficiency Effects:</b><br>
+Iron → anemia<br>
+Potassium → irregular heartbeat<br><br>
+<b>Foods:</b><br>
+Spinach, meat, bananas
+`
+},
+
+lungs:{
+title:"🫁 Lungs",
+text:`
+<b>Elements:</b> Oxygen, Carbon<br><br>
+<b>Functions:</b><br>
+• Gas exchange (O₂ in, CO₂ out)<br><br>
+<b>Importance:</b><br>
+Supplies oxygen to blood<br><br>
+<b>Deficiency Effects:</b><br>
+Low oxygen → fatigue, breathing issues
+`
+},
+
+muscle:{
+title:"💪 Muscles",
+text:`
+<b>Elements:</b> Magnesium, Calcium, Potassium<br><br>
+<b>Functions:</b><br>
+• Movement and strength<br><br>
+<b>Deficiency Effects:</b><br>
+Cramps, weakness<br><br>
+<b>Foods:</b><br>
+Bananas, dairy, nuts
+`
+},
+
+bone:{
+title:"🦴 Bones",
+text:`
+<b>Elements:</b> Calcium, Phosphorus<br><br>
+<b>Functions:</b><br>
+• Structure and protection<br><br>
+<b>Deficiency Effects:</b><br>
+Weak bones, fractures<br><br>
+<b>Foods:</b><br>
+Milk, cheese, yogurt
+`
+}
+
+};
+
+function showInfo(type){
+document.getElementById("panel").classList.add("active");
+document.getElementById("title").innerHTML=data[type].title;
+document.getElementById("content").innerHTML=data[type].text;
+}
+
+function closePanel(){
+document.getElementById("panel").classList.remove("active");
+}
+
+</script>
+
+</body>
+</html>

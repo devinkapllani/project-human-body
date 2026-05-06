@@ -1,0 +1,95 @@
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(120deg,#0f2027,#203a43,#2c5364);
+    color:white;
+    text-align:center;
+  }
+  
+  header{
+    padding:15px;
+    backdrop-filter:blur(10px);
+  }
+  
+  nav a{
+    margin:10px;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+  }
+  
+  .stage{
+    display:flex;
+    justify-content:center;
+    margin-top:20px;
+  }
+  
+  .bodySVG{
+    width:220px;
+  }
+  
+  /* outline */
+  .outline{
+    fill:none;
+    stroke:white;
+    stroke-width:2;
+  }
+  
+  /* click areas */
+  .click{
+    fill:transparent;
+    cursor:pointer;
+    transition:0.3s;
+  }
+  
+  .click:hover{
+    fill:rgba(0,255,255,0.4);
+  }
+  
+  /* panel */
+  .panel{
+    position:fixed;
+    bottom:-100%;
+    left:0;
+    width:100%;
+    background:#111;
+    padding:20px;
+    transition:0.4s;
+    text-align:left;
+    border-radius:20px 20px 0 0;
+  }
+  
+  .panel.active{
+    bottom:0;
+  }
+  
+  button{
+    padding:10px;
+    background:cyan;
+    border:none;
+    cursor:pointer;
+    border-radius:10px;
+  }
+  
+  /* table */
+  .table-container{
+    padding:20px;
+  }
+  
+  table{
+    width:100%;
+    border-collapse:collapse;
+  }
+  
+  th, td{
+    border:1px solid rgba(255,255,255,0.3);
+    padding:10px;
+  }
+  
+  th{
+    background:#111;
+  }
+  
+  tr:hover{
+    background:rgba(0,255,255,0.2);
+  }
